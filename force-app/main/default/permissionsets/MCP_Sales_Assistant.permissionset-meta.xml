@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets a user call the Sales Assistant MCP tools. Data access still follows the user's own sharing and field security.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MCP Sales Assistant</label>
+    <classAccesses><apexClass>McpAccountBrief</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>McpLogCall</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>McpPipelineSummary</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>McpSearchAccounts</apexClass><enabled>true</enabled></classAccesses>
+    <flowAccesses><enabled>true</enabled><flow>Mcp_Create_Lead</flow></flowAccesses>
+    <userPermissions><enabled>true</enabled><name>ApiEnabled</name></userPermissions>
+</PermissionSet>

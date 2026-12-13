@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "Acc0"
+      },
+      "Name": "Northwind Logistics",
+      "Industry": "Transportation",
+      "Type": "Customer - Direct",
+      "BillingCity": "Rotterdam",
+      "BillingCountry": "Netherlands",
+      "AnnualRevenue": 48000000,
+      "NumberOfEmployees": 420,
+      "Website": "https://northwind.example.com"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "Acc1"
+      },
+      "Name": "Bluepeak Health",
+      "Industry": "Healthcare",
+      "Type": "Prospect",
+      "BillingCity": "Austin",
+      "BillingCountry": "United States",
+      "AnnualRevenue": 12500000,
+      "NumberOfEmployees": 130,
+      "Website": "https://bluepeak.example.com"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "Acc2"
+      },
+      "Name": "Lumen Retail Group",
+      "Industry": "Retail",
+      "Type": "Customer - Channel",
+      "BillingCity": "Bengaluru",
+      "BillingCountry": "India",
+      "AnnualRevenue": 86000000,
+      "NumberOfEmployees": 2100,
+      "Website": "https://lumenretail.example.com"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "Acc3"
+      },
+      "Name": "Orbit Analytics",
+      "Industry": "Technology",
+      "Type": "Prospect",
+      "BillingCity": "Berlin",
+      "BillingCountry": "Germany",
+      "AnnualRevenue": 7400000,
+      "NumberOfEmployees": 65,
+      "Website": "https://orbit.example.com"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "Acc4"
+      },
+      "Name": "Cedar & Co Finance",
+      "Industry": "Banking",
+      "Type": "Customer - Direct",
+      "BillingCity": "London",
+      "BillingCountry": "United Kingdom",
+      "AnnualRevenue": 230000000,
+      "NumberOfEmployees": 900,
+      "Website": "https://cedarco.example.com"
+    }
+  ]
+}

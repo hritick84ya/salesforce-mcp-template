@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Case",
+        "referenceId": "Case00"
+      },
+      "Subject": "Tracking feed delayed by 2 hours",
+      "Priority": "High",
+      "Status": "New",
+      "Origin": "Web",
+      "AccountId": "@Acc0"
+    },
+    {
+      "attributes": {
+        "type": "Case",
+        "referenceId": "Case20"
+      },
+      "Subject": "SSO login fails for store managers",
+      "Priority": "Medium",
+      "Status": "New",
+      "Origin": "Web",
+      "AccountId": "@Acc2"
+    },
+    {
+      "attributes": {
+        "type": "Case",
+        "referenceId": "Case40"
+      },
+      "Subject": "Request for SOC 2 report",
+      "Priority": "Low",
+      "Status": "New",
+      "Origin": "Web",
+      "AccountId": "@Acc4"
+    }
+  ]
+}

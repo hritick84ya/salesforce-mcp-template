@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<McpServerDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Write tools that create records in Salesforce. Kept on a separate server so read-only clients never see them. Always confirm the details with the user before calling a tool here.</description>
+    <masterLabel>Sales Assistant (write)</masterLabel>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/McpLogCall</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>McpLogCall</operation>
+        </apiDefinition>
+        <descriptionOverride>Log a completed call as a Task on an account, contact, opportunity or lead. Creates a record: show the user the subject, notes and record first and call only after they agree. Needs a record Id from the read server.</descriptionOverride>
+        <toolName>log_call</toolName>
+        <toolTitle>Log call</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/flow/Mcp_Create_Lead</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>Mcp_Create_Lead</operation>
+        </apiDefinition>
+        <descriptionOverride>Create a lead from a name, company and email. If an open lead with that email already exists, nothing is created and the existing lead Id is returned. Creates a record: confirm the details with the user first.</descriptionOverride>
+        <toolName>create_lead</toolName>
+        <toolTitle>Create lead</toolTitle>
+    </tools>
+</McpServerDefinition>

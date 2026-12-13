@@ -1,0 +1,81 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp00"
+      },
+      "Name": "Northwind – fleet tracking rollout",
+      "StageName": "Negotiation/Review",
+      "Amount": 120000,
+      "CloseDate": "2026-12-25",
+      "AccountId": "@Acc0"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp01"
+      },
+      "Name": "Northwind – support renewal",
+      "StageName": "Closed Won",
+      "Amount": 30000,
+      "CloseDate": "2026-11-23",
+      "AccountId": "@Acc0"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp10"
+      },
+      "Name": "Bluepeak – patient portal pilot",
+      "StageName": "Qualification",
+      "Amount": 45000,
+      "CloseDate": "2027-01-07",
+      "AccountId": "@Acc1"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp20"
+      },
+      "Name": "Lumen – loyalty platform",
+      "StageName": "Proposal/Price Quote",
+      "Amount": 310000,
+      "CloseDate": "2027-01-22",
+      "AccountId": "@Acc2"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp21"
+      },
+      "Name": "Lumen – store analytics add-on",
+      "StageName": "Prospecting",
+      "Amount": 60000,
+      "CloseDate": "2026-12-10",
+      "AccountId": "@Acc2"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp30"
+      },
+      "Name": "Orbit – starter licence",
+      "StageName": "Value Proposition",
+      "Amount": 18000,
+      "CloseDate": "2026-12-20",
+      "AccountId": "@Acc3"
+    },
+    {
+      "attributes": {
+        "type": "Opportunity",
+        "referenceId": "Opp40"
+      },
+      "Name": "Cedar – risk dashboard",
+      "StageName": "Id. Decision Makers",
+      "Amount": 150000,
+      "CloseDate": "2027-02-06",
+      "AccountId": "@Acc4"
+    }
+  ]
+}

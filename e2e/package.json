@@ -1,0 +1,15 @@
+{
+  "name": "salesforce-mcp-template-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Signs in with OAuth + PKCE and calls every tool on the Sales Assistant MCP servers.",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

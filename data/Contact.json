@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con00"
+      },
+      "FirstName": "Maya",
+      "LastName": "Jansen",
+      "Title": "Head of Operations",
+      "Email": "maya.jansen@northwind.example.com",
+      "AccountId": "@Acc0"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con01"
+      },
+      "FirstName": "Pieter",
+      "LastName": "de Vries",
+      "Title": "IT Director",
+      "Email": "pieter.devries@northwind.example.com",
+      "AccountId": "@Acc0"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con10"
+      },
+      "FirstName": "Jordan",
+      "LastName": "Lee",
+      "Title": "COO",
+      "Email": "jordan.lee@bluepeak.example.com",
+      "AccountId": "@Acc1"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con20"
+      },
+      "FirstName": "Priya",
+      "LastName": "Nair",
+      "Title": "VP Digital",
+      "Email": "priya.nair@lumenretail.example.com",
+      "AccountId": "@Acc2"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con21"
+      },
+      "FirstName": "Arjun",
+      "LastName": "Mehta",
+      "Title": "Procurement Lead",
+      "Email": "arjun.mehta@lumenretail.example.com",
+      "AccountId": "@Acc2"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con30"
+      },
+      "FirstName": "Lena",
+      "LastName": "Vogel",
+      "Title": "Founder & CEO",
+      "Email": "lena.vogel@orbit.example.com",
+      "AccountId": "@Acc3"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con40"
+      },
+      "FirstName": "Oliver",
+      "LastName": "Grant",
+      "Title": "CTO",
+      "Email": "oliver.grant@cedarco.example.com",
+      "AccountId": "@Acc4"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "Con41"
+      },
+      "FirstName": "Hannah",
+      "LastName": "Price",
+      "Title": "Head of Compliance",
+      "Email": "hannah.price@cedarco.example.com",
+      "AccountId": "@Acc4"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check metadata XML is well formed
+        run: |
+          sudo apt-get install -y libxml2-utils > /dev/null
+          find force-app -name '*.xml' -print0 | xargs -0 xmllint --noout
+
+      - name: Check the e2e client compiles
+        working-directory: e2e
+        run: npm ci && node --check run.mjs
+
+      - name: Check every MCP tool points at a class or flow in this repo
+        run: |
+          status=0
+          for id in $(grep -ho '<apiIdentifier>[^<]*' force-app/main/default/mcpServerDefinitions/*.xml | sed 's/<apiIdentifier>//'); do
+            name=${id##*/}
+            case "$id" in
+              /actions/custom/apex/*) f=force-app/main/default/classes/$name.cls ;;
+              /actions/custom/flow/*) f=force-app/main/default/flows/$name.flow-meta.xml ;;
+              *) echo "unknown tool source: $id"; status=1; continue ;;
+            esac
+            [ -f "$f" ] && echo "ok  $id" || { echo "missing $f for $id"; status=1; }
+          done
+          exit $status
+
+      # Runs only when the repository has an SFDX_AUTH_URL secret for a test org
+      # (sf org display --verbose --target-org <alias> shows the Sfdx Auth Url).
+      - name: Install Salesforce CLI
+        if: env.SFDX_AUTH_URL != ''
+        run: npm install --global @salesforce/cli
+
+      - name: Validate deploy and run Apex tests
+        if: env.SFDX_AUTH_URL != ''
+        run: |
+          echo "$SFDX_AUTH_URL" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias ci
+          rm auth.txt
+          sf project deploy validate --target-org ci --source-dir force-app/main/default/classes \
+            --source-dir force-app/main/default/flows --test-level RunSpecifiedTests --tests McpToolsTests --wait 30

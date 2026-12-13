@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<McpServerDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read-only sales tools. Find an account, get a meeting brief, review the pipeline. Never changes data. Results respect the signed-in user's sharing and field security.</description>
+    <masterLabel>Sales Assistant (read)</masterLabel>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/McpSearchAccounts</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>McpSearchAccounts</operation>
+        </apiDefinition>
+        <descriptionOverride>Find Salesforce accounts by part of their name. Returns one line per account with industry, location, owner and the account Id. Call this first whenever the user names a company, then pass the Id to get_account_brief or log_call. Never guess an Id.</descriptionOverride>
+        <toolName>search_accounts</toolName>
+        <toolTitle>Search accounts</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/McpAccountBrief</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>McpAccountBrief</operation>
+        </apiDefinition>
+        <descriptionOverride>Get a short brief on one account: details, up to 5 contacts, open opportunities, open cases and recent activity. Use it to prepare for a meeting or answer "what is going on with X". Needs an account Id from search_accounts.</descriptionOverride>
+        <toolName>get_account_brief</toolName>
+        <toolTitle>Get account brief</toolTitle>
+    </tools>
+    <tools>
+        <apiDefinition>
+            <apiIdentifier>/actions/custom/apex/McpPipelineSummary</apiIdentifier>
+            <apiSource>CLASSIC</apiSource>
+            <operation>McpPipelineSummary</operation>
+        </apiDefinition>
+        <descriptionOverride>Summarise open opportunities by stage with counts and totals, and list the deals closing soonest (overdue ones flagged). Defaults to the user's own deals over the next 30 days; set mineOnly=false for every deal they can see.</descriptionOverride>
+        <toolName>get_pipeline_summary</toolName>
+        <toolTitle>Get pipeline summary</toolTitle>
+    </tools>
+</McpServerDefinition>
