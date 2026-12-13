@@ -60,7 +60,7 @@ async function login() {
     response_type: 'code',
     client_id: CLIENT_ID,
     redirect_uri: REDIRECT_URI,
-    scope: 'mcp_api refresh_token',
+    scope: process.env.SF_SCOPE || 'mcp_api refresh_token',
     code_challenge: challenge,
     code_challenge_method: 'S256',
     state,
