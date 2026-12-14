@@ -17,8 +17,8 @@
 
 ---
 
-> [!IMPORTANT]
-> **Project status.** The tools, both MCP server definitions, the OAuth app, permissions and tests deploy and pass in a Developer Edition org, and every tool has been run there through the same action endpoints the servers call. The **live client connection has not been verified yet**. Hosted MCP sign-in needs the `mcp_api` OAuth scope, which Salesforce offers only when the org has the **`MCPService`** permission. The org used to build this doesn't have it yet, and the server rejects tokens without that scope (`403 OAuth invalid scope`). See [Known limits](docs/architecture.md#known-limits-december-2026). A recorded Claude session will be added once the scope is available.
+> [!NOTE]
+> **Verified end to end over MCP.** `e2e/run.mjs` signs in through a registered agent, connects to both hosted servers and passes all 7 checks: tool listing, every read tool, error guidance and a real write.
 
 ## ✨ Why this template
 
@@ -29,7 +29,7 @@ Salesforce now hosts MCP servers for you. The standard ones expose generic objec
 - ✋ **Read and write are separate servers.** Connect a client to the read server and it *cannot* change data, whatever a prompt says.
 - 🧭 **Errors that guide.** Tools never throw. A bad Id gets *"Call search_accounts first and use the Id it returns"*, not a stack trace.
 - 🛠️ **Code and no-code.** Four tools in Apex and one in Flow, so admins can see how to ship a tool without code.
-- 📦 **Everything is metadata.** Servers, tools, the OAuth client app and permissions deploy with `sf project deploy`. One Setup click is needed for the MCP scope (Salesforce blocks it in metadata, [see why](docs/architecture.md#known-limits-december-2026)).
+- 📦 **Everything is metadata.** Tools, servers and permissions deploy with one script. Sign-in uses Salesforce's **registered agent** model (Headless Toolkit), which is required for hosted MCP from December 2027.
 
 ## 🧰 The tools
 
@@ -43,7 +43,7 @@ Salesforce now hosts MCP servers for you. The standard ones expose generic objec
 
 ## 🎬 What the AI client gets back
 
-Real output of `get_account_brief` against the sample data, taken from the tool's action endpoint in the org (the same call the MCP server makes):
+Real output of `get_account_brief` over the hosted MCP server, against the sample data:
 
 ```text
 # Lumen Retail Group
@@ -69,20 +69,29 @@ The same data through a generic object API is three to five calls and several ki
 
 ## 🚀 Quick start
 
-**You need:** a Salesforce org with hosted MCP servers available (Developer Edition works), the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) and Node 20+.
+**You need:** a Salesforce org with hosted MCP servers (Developer Edition works), the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) and Node 20+.
+
+**1. Deploy** (tools, servers, permissions, sample data):
 
 ```bash
 git clone https://github.com/hritick84ya/salesforce-mcp-template.git
 cd salesforce-mcp-template
 sf org login web --alias mcp-org
-scripts/setup.sh mcp-org          # deploy, run tests, activate servers, load sample data
+scripts/setup.sh mcp-org
 ```
 
-Then do the one manual step the script prints. If **Access Salesforce hosted MCP servers (mcp_api)** is not in the scope list, the org lacks the `MCPService` permission: ask Salesforce Support to enable it (see [Known limits](docs/architecture.md#known-limits-december-2026)):
+**2. Register your agent.** Salesforce no longer lets you build an MCP OAuth app by hand. App Launcher → **Headless Toolkit** → new agent:
 
-> **Setup → External Client App Manager → Sales Assistant MCP → Edit → OAuth Settings** → add **Access Salesforce hosted MCP servers (mcp_api)** → Save. Copy the **Consumer Key**.
+| Setting | Value |
+| --- | --- |
+| Where does the agent run? | On a user's local machine |
+| Authentication | With Salesforce (OAuth), redirect URL `http://localhost:8765/callback` |
+| Permission set | MCP Sales Assistant |
+| Scope | Don't assign a scope |
 
-Connect Claude Code:
+Copy the **Consumer Key** of the `AiAgent_…` External Client App it creates.
+
+**3. Connect Claude Code:**
 
 ```bash
 claude mcp add --transport http salesforce-read \
@@ -90,9 +99,9 @@ claude mcp add --transport http salesforce-read \
   --client-id <consumer key> --callback-port 8765
 ```
 
-Run `/mcp` → **Authenticate**, then ask: *"Brief me on Lumen Retail before my call, and what in my pipeline closes this month?"*
+Log out of other Salesforce orgs in your browser, run `/mcp` → **Authenticate**, then ask: *"Brief me on Lumen Retail before my call, and what in my pipeline closes this month?"*
 
-claude.ai, other clients and the end-to-end check are in [docs/connect-clients.md](docs/connect-clients.md).
+claude.ai, the end-to-end check and the exact argument format are in [docs/connect-clients.md](docs/connect-clients.md).
 
 ## 📐 Design rules
 
@@ -110,7 +119,7 @@ The full reasoning is in [docs/tool-design-guide.md](docs/tool-design-guide.md).
 
 ```mermaid
 flowchart LR
-    C[AI client] -- OAuth + PKCE --> ECA[External Client App]
+    C[AI client] -- OAuth + PKCE --> ECA[Registered agent · Headless Toolkit]
     C -- MCP over HTTP --> R[Read server] & W[Write server]
     R --> S[search_accounts] & B[get_account_brief] & P[get_pipeline_summary]
     W --> L[log_call] & F[create_lead · Flow]
@@ -136,7 +145,7 @@ More in [docs/architecture.md](docs/architecture.md), including the known platfo
    </tools>
    ```
    For a Flow, use `/actions/custom/flow/<FlowApiName>` and the flow name as `operation`.
-3. Grant the class or flow in `MCP_Sales_Assistant.permissionset-meta.xml`, deploy, and reconnect your client to see the new tool.
+3. Grant the class or flow in `MCP_Sales_Assistant.permissionset-meta.xml`, deploy, and reconnect your client to see the new tool. Clients send its arguments as `{"inputs": [{...}]}`, matching the output variables you declare.
 
 ## 📁 Project layout
 
@@ -145,9 +154,8 @@ force-app/main/default/
 ├── classes/                  McpToolSupport + one class per tool + McpToolsTests
 ├── flows/                    Mcp_Create_Lead (no-code tool)
 ├── mcpServerDefinitions/     SalesAssistantRead, SalesAssistantWrite
-├── externalClientApps/ …     OAuth client: PKCE, JWT tokens, callbacks
 └── permissionsets/           MCP_Sales_Assistant
-e2e/run.mjs                   Signs in with PKCE and calls every tool over MCP
+e2e/run.mjs                   Signs in with PKCE and checks every tool over MCP
 scripts/setup.sh              One-command setup
 scripts/generate-sample-data.mjs
 docs/                         Design guide, client setup, architecture and limits

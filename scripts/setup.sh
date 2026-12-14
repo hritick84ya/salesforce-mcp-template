@@ -7,12 +7,13 @@ ORG="${1:?Usage: scripts/setup.sh <org-alias> [--no-sample-data]}"
 SAMPLE=true
 [[ "${2:-}" == "--no-sample-data" ]] && SAMPLE=false
 
-echo "==> Deploying tools, flow, permission set, MCP servers and the external client app"
+echo "==> Deploying tools, flow, permission set and MCP servers"
 sf project deploy start --target-org "$ORG" --source-dir force-app \
   --test-level RunSpecifiedTests --tests McpToolsTests --wait 30
 
-echo "==> Assigning the MCP Sales Assistant permission set to you"
+echo "==> Assigning MCP Sales Assistant and Manage Headless Toolkit to you"
 sf org assign permset --target-org "$ORG" --name MCP_Sales_Assistant || true
+sf org assign permset --target-org "$ORG" --name HeadlessToolkitManage || true
 
 echo "==> Activating the MCP servers"
 for SERVER in SalesAssistantRead SalesAssistantWrite; do
@@ -39,11 +40,14 @@ fi
 
 cat <<'NEXT'
 
-Done. One step must be done by hand, because Salesforce does not allow it through metadata:
+Done. Next, register the agent your MCP client will sign in as (Salesforce no longer
+allows hand-made MCP apps):
 
-  Setup > External Client App Manager > Sales Assistant MCP > Edit > OAuth Settings
-  Add the scope "Access Salesforce hosted MCP servers (mcp_api)", then Save.
-  (Optional: remove "Manage user data via APIs (api)" afterwards; MCP clients do not need it.)
+  1. Log out of other Salesforce orgs in your default browser; log in to this one.
+  2. App Launcher > Headless Toolkit > register an agent:
+       runs on a user's local machine, Salesforce OAuth,
+       redirect URL http://localhost:8765/callback, permission set MCP Sales Assistant
+  3. Copy the consumer key of the AiAgent_... External Client App it creates.
 
-Then copy the Consumer Key from the same page and connect a client: see docs/connect-clients.md
+Then connect a client or run the e2e check: see docs/connect-clients.md
 NEXT

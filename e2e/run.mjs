@@ -133,7 +133,19 @@ async function withRetry(fn) {
   }
 }
 
-const text = (result) => (result.content || []).map((c) => c.text ?? JSON.stringify(c)).join('\n');
+// Salesforce exposes Apex and Flow actions with their REST shape: arguments go in an
+// "inputs" array and results come back as action results with "outputValues".
+const CALL_TIMEOUT = 150000;
+const call = (client, name, args) =>
+  client.callTool({ name, arguments: { inputs: [args] } }, undefined, { timeout: CALL_TIMEOUT });
+const text = (result) => {
+  const raw = (result.content || []).map((c) => c.text ?? JSON.stringify(c)).join('\n');
+  try {
+    const out = JSON.parse(raw)[0]?.outputValues;
+    if (out) return [out.accounts, out.brief, out.summary, out.message, out.taskId].filter(Boolean).join('\n');
+  } catch {}
+  return raw;
+};
 let failures = 0;
 function check(label, condition, detail = '') {
   console.log(`${condition ? 'PASS' : 'FAIL'}  ${label}${detail ? `\n      ${detail}` : ''}`);
@@ -146,20 +158,20 @@ await withRetry(async (token) => {
   const readTools = (await read.listTools()).tools.map((t) => t.name).sort();
   check('read server lists 3 tools', readTools.join() === 'get_account_brief,get_pipeline_summary,search_accounts', readTools.join());
 
-  const search = await read.callTool({ name: 'search_accounts', arguments: { query: 'lumen' } });
+  const search = await call(read, 'search_accounts', { query: 'lumen' });
   const searchText = text(search);
   const accountId = searchText.match(/001[A-Za-z0-9]{12,15}/)?.[0];
   check('search_accounts finds an account Id', Boolean(accountId), searchText.slice(0, 200));
 
   if (accountId) {
-    const brief = text(await read.callTool({ name: 'get_account_brief', arguments: { accountId } }));
+    const brief = text(await call(read, 'get_account_brief', { accountId }));
     check('get_account_brief returns contacts and opportunities', /Contacts/.test(brief) && /Open opportunities/.test(brief), brief.slice(0, 200));
   }
 
-  const pipeline = text(await read.callTool({ name: 'get_pipeline_summary', arguments: { mineOnly: false } }));
+  const pipeline = text(await call(read, 'get_pipeline_summary', { mineOnly: false }));
   check('get_pipeline_summary returns totals', /Total:/.test(pipeline), pipeline.slice(0, 200));
 
-  const bad = text(await read.callTool({ name: 'get_account_brief', arguments: { accountId: 'nope' } }));
+  const bad = text(await call(read, 'get_account_brief', { accountId: 'nope' }));
   check('bad input returns guidance, not an exception', /search_accounts/.test(bad), bad.slice(0, 200));
   await read.close();
 
@@ -168,10 +180,7 @@ await withRetry(async (token) => {
   const writeTools = (await write.listTools()).tools.map((t) => t.name).sort();
   check('write server lists 2 tools', writeTools.join() === 'create_lead,log_call', writeTools.join());
   if (WRITE && accountId) {
-    const logged = text(await write.callTool({
-      name: 'log_call',
-      arguments: { recordId: accountId, subject: 'MCP e2e check', notes: 'Logged by e2e/run.mjs' },
-    }));
+    const logged = text(await call(write, 'log_call', { recordId: accountId, subject: 'MCP e2e check', notes: 'Logged by e2e/run.mjs' }));
     check('log_call creates a task', /Call logged/.test(logged), logged.slice(0, 200));
   } else {
     console.log('skip  write tools are not called without --write');
