@@ -17,6 +17,9 @@
 
 ---
 
+> [!IMPORTANT]
+> **Project status.** The tools, both MCP server definitions, the OAuth app, permissions and tests deploy and pass in a Developer Edition org, and every tool has been run there through the same action endpoints the servers call. The **live client connection has not been verified yet**. Hosted MCP sign-in needs the `mcp_api` OAuth scope, which Salesforce offers only when the org has the **`MCPService`** permission. The org used to build this doesn't have it yet, and the server rejects tokens without that scope (`403 OAuth invalid scope`). See [Known limits](docs/architecture.md#known-limits-december-2026). A recorded Claude session will be added once the scope is available.
+
 ## ✨ Why this template
 
 Salesforce now hosts MCP servers for you. The standard ones expose generic object and API access. That works, but it makes an AI client plan many small calls, read raw records, and guess at Ids. This template shows how to build **custom** hosted MCP servers whose tools match the jobs people actually ask for:
@@ -40,7 +43,7 @@ Salesforce now hosts MCP servers for you. The standard ones expose generic objec
 
 ## 🎬 What the AI client gets back
 
-Real output of `get_account_brief` against the sample data, exactly as the client receives it:
+Real output of `get_account_brief` against the sample data, taken from the tool's action endpoint in the org (the same call the MCP server makes):
 
 ```text
 # Lumen Retail Group
@@ -75,7 +78,7 @@ sf org login web --alias mcp-org
 scripts/setup.sh mcp-org          # deploy, run tests, activate servers, load sample data
 ```
 
-Then do the one manual step the script prints:
+Then do the one manual step the script prints. If **Access Salesforce hosted MCP servers (mcp_api)** is not in the scope list, the org lacks the `MCPService` permission: ask Salesforce Support to enable it (see [Known limits](docs/architecture.md#known-limits-december-2026)):
 
 > **Setup → External Client App Manager → Sales Assistant MCP → Edit → OAuth Settings** → add **Access Salesforce hosted MCP servers (mcp_api)** → Save. Copy the **Consumer Key**.
 

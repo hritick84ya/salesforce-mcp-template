@@ -49,6 +49,8 @@ Server activation is not part of the definition. It is a Tooling API `McpServerA
 
 ## Known limits (December 2026)
 
+- **The org needs the `MCPService` permission.** Without it, `mcp_api` is missing from every External Client App's scope list, even though Setup → MCP Servers is visible and servers can be activated. Tokens with other scopes (including the beta set `api sfap_api refresh_token`) are refused with `403 OAuth invalid scope`. Salesforce says eligible orgs get it automatically, and orgs that opted out of auto-enabled features must ask Support to enable `MCPService` ([forcedotcom/mcp-hosted wiki](https://github.com/forcedotcom/mcp-hosted/wiki/Confirming-Availability)).
+
 - **The MCP scope cannot be deployed.** Deploying `MCP` in `commaSeparatedOauthScopes` fails with *"You can't add the MCP OAuth scope to this external client app"*, even with PKCE and JWT tokens enabled. Add it in Setup once (see [connect-clients.md](connect-clients.md)).
 - **Named Query tools reject standard objects in this org.** A named-query tool over `Account` or `Lead` fails validation with *"sObject type … is not supported"*. This template uses Apex for search for that reason.
 - **No dynamic client registration.** Every client needs the consumer key and an allowed callback URL.
