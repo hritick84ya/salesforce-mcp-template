@@ -5,3 +5,4 @@ node_modules/
 *.log
 e2e/.token.json
 .env
+.allai/
