@@ -41,31 +41,15 @@ Salesforce now hosts MCP servers for you. The standard ones expose generic objec
 | **Write** | `log_call` | Apex | Log a completed call as a Task on an account, contact, opportunity or lead |
 | | `create_lead` | Flow | Create a lead, or return the existing one when the email already exists |
 
-## 🎬 What the AI client gets back
+## 🎬 See it in action
 
-Real output of `get_account_brief` over the hosted MCP server, against the sample data:
+A real Claude Code session against the hosted read server and the sample data. Claude chose the tools, ran two of them in parallel, and chained the account Id into the brief:
 
-```text
-# Lumen Retail Group
-Retail · Customer - Channel · Bengaluru, India
-Owner: Hritick Chourasia | Revenue: $86,000,000 | Employees: 2100 | Web: https://lumenretail.example.com
+<div align="center">
+<img src="docs/assets/demo-claude.svg" alt="Claude Code calls search_accounts, get_pipeline_summary and get_account_brief on the hosted Salesforce MCP server, then answers with a call brief and a table of deals closing this month" width="820"/>
+</div>
 
-## Contacts
-- Priya Nair | VP Digital | priya.nair@lumenretail.example.com | Id 003fj000020FEg0AAG
-- Arjun Mehta | Procurement Lead | arjun.mehta@lumenretail.example.com | Id 003fj000020FEg1AAG
-
-## Open opportunities
-- Lumen – store analytics add-on | Prospecting | $60,000 | closes 10 Dec 2026 | Id 006fj00000S6OcHAAV
-- Lumen – loyalty platform | Proposal/Price Quote | $310,000 | closes 22 Jan 2027 | Id 006fj00000S6OcGAAV
-
-## Open cases
-- #00001027 SSO login fails for store managers | Medium | New
-
-## Recent activity
-- none
-```
-
-The same data through a generic object API is three to five calls and several kilobytes of JSON per record.
+Three tool calls replace what would be five or more generic object queries. Because each tool returns readable text, Claude could connect an open SSO case to a 40-store pilot mentioned in the logged call notes. Full unedited transcript: [docs/demo-transcript.md](docs/demo-transcript.md).
 
 ## 🚀 Quick start
 

@@ -1,0 +1,50 @@
+<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claude Code session: the user asks for a Lumen Retail brief and this month's closing deals; Claude calls search_accounts, get_pipeline_summary and get_account_brief on the hosted Salesforce MCP server and answers with a brief and a table">
+  <defs>
+    <style>
+      .m { font-family: 'Fira Code', 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .s { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="638" rx="14" fill="#0B1B2E" stroke="#1B96FF" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="1" y="1" width="898" height="38" rx="14" fill="#13243B"/>
+  <rect x="1" y="26" width="898" height="13" fill="#13243B"/>
+  <circle cx="24" cy="20" r="6" fill="#FF5F57"/><circle cx="44" cy="20" r="6" fill="#FEBC2E"/><circle cx="64" cy="20" r="6" fill="#28C840"/>
+  <text x="450" y="25" text-anchor="middle" class="s" font-size="13" fill="#9FC3EA">claude · salesforce-mcp-template · salesforce-read ✔ connected</text>
+
+  <g class="l1 m" font-size="14">
+    <text x="28" y="74" fill="#C08CFF">&gt;</text>
+    <text x="46" y="74" fill="#FFFFFF">Brief me on Lumen Retail before my call, and what in my</text>
+    <text x="46" y="94" fill="#FFFFFF">pipeline closes this month?</text>
+  </g>
+
+  <g class="l2 m" font-size="13">
+    <text x="28" y="132" fill="#2E844A">●</text><text x="46" y="132" fill="#9FC3EA">salesforce-read · <tspan fill="#FFFFFF">search_accounts</tspan>(query: "Lumen Retail")</text>
+    <text x="46" y="151" fill="#6B8BB0">⎿ Lumen Retail Group | Retail | Bengaluru, India | Id 001fj…B4lAAF</text>
+    <text x="28" y="176" fill="#2E844A">●</text><text x="46" y="176" fill="#9FC3EA">salesforce-read · <tspan fill="#FFFFFF">get_pipeline_summary</tspan>(closingWithinDays: 17)</text>
+    <text x="46" y="195" fill="#6B8BB0">⎿ 6 open deals, $703,000 · 3 closing this month, 1 overdue</text>
+    <text x="28" y="220" fill="#2E844A">●</text><text x="46" y="220" fill="#9FC3EA">salesforce-read · <tspan fill="#FFFFFF">get_account_brief</tspan>(accountId: "001fj…B4lAAF")</text>
+    <text x="46" y="239" fill="#6B8BB0">⎿ 2 contacts · 2 open deals · 1 open case · 2 recent calls</text>
+  </g>
+
+  <g class="l3 s" font-size="14" fill="#E6EEF8">
+    <text x="28" y="280" font-weight="700" font-size="16" fill="#FFFFFF">Lumen Retail Group: call brief</text>
+    <text x="28" y="306">• <tspan font-weight="700">Loyalty platform</tspan>, $310K, Proposal/Price Quote. On the 13 Dec call Priya asked for a</text>
+    <text x="40" y="326">phased rollout starting with 40 stores; you owe a <tspan font-weight="700">revised quote by Friday (18 Dec)</tspan>.</text>
+    <text x="28" y="352">• <tspan font-weight="700">Store analytics add-on</tspan>, $60K, still Prospecting and its close date has passed.</text>
+    <text x="28" y="378">• <tspan font-weight="700">Open case</tspan>: "SSO login fails for store managers", and those are the people a</text>
+    <text x="40" y="398">40-store pilot depends on. Get a status update before Priya brings it up.</text>
+  </g>
+
+  <g class="l4 s" font-size="14" fill="#E6EEF8">
+    <text x="28" y="440" font-weight="700" font-size="16" fill="#FFFFFF">Closing this month</text>
+    <g class="m" font-size="13">
+      <rect x="28" y="454" width="844" height="28" rx="4" fill="#13243B"/>
+      <text x="40" y="473" fill="#9FC3EA">Close date</text><text x="230" y="473" fill="#9FC3EA">Deal</text><text x="580" y="473" fill="#9FC3EA">Stage</text><text x="860" y="473" text-anchor="end" fill="#9FC3EA">Amount</text>
+      <text x="40" y="504" fill="#FE9339">10 Dec ⚠ overdue</text><text x="230" y="504">Lumen: store analytics add-on</text><text x="580" y="504">Prospecting</text><text x="860" y="504" text-anchor="end">$60,000</text>
+      <text x="40" y="530">20 Dec</text><text x="230" y="530">Orbit: starter licence</text><text x="580" y="530">Value Proposition</text><text x="860" y="530" text-anchor="end">$18,000</text>
+      <text x="40" y="556">25 Dec</text><text x="230" y="556">Northwind: fleet tracking</text><text x="580" y="556">Negotiation/Review</text><text x="860" y="556" text-anchor="end">$120,000</text>
+    </g>
+    <text x="28" y="592">$198K of your $703K pipeline. <tspan font-weight="700">Northwind is the only realistic December close.</tspan></text>
+    <text x="28" y="620" font-size="12" fill="#6B8BB0">Excerpt of a real session (5 turns, 17 s), full transcript in docs/demo-transcript.md. Sample data is fictional.</text>
+  </g>
+</svg>
